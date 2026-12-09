@@ -1,0 +1,902 @@
+/* ==========================================================
+   Les Grands Prés — charte « Rétro »
+   Couleurs relevées sur la maquette Figma (kit n° 12)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap");
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Couleurs */
+  --creme: #fdf1dc;
+  --sable: #f5dfae;
+  --vert: #1c3f3a;
+  --rouge: #c23a22;
+  --jaune: #f2b72d;
+  --encre: #1e1e1e;
+  --gris: #5c5a55;
+  --blanc: #ffffff;
+
+  /* Police */
+  --police: "Rubik", system-ui, sans-serif;
+
+  /* Échelle typographique */
+  --taille-xs: 0.75rem;   /* 12 px */
+  --taille-s: 0.875rem;   /* 14 px */
+  --taille-m: 1rem;       /* 16 px */
+  --taille-l: 1.375rem;   /* 22 px */
+  --taille-xl: 1.75rem;   /* 28 px */
+  --taille-xxl: 2.25rem;  /* 36 px */
+
+  /* Espacements */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+
+  /* Défi Rétro : ombres décalées, sans flou */
+  --decalage: 4px;
+  --ombre: var(--decalage) var(--decalage) 0 var(--encre);
+  --ombre-petite: 3px 3px 0 var(--encre);
+  --bordure: 2px solid var(--encre);
+  --rayon: 0.5rem;
+  --rayon-pilule: 999px;
+
+  --largeur-max: 70rem;
+}
+
+/* ---------- 2. Bases ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: var(--taille-m);
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--creme);
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--esp-4);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--taille-xxl);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--taille-xl);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: var(--taille-m);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 var(--esp-4);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 3px;
+}
+
+.icone {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lien-evitement {
+  position: absolute;
+  top: -10rem;
+  left: var(--esp-4);
+  z-index: 100;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--jaune);
+  border: var(--bordure);
+  font-weight: 700;
+}
+
+.lien-evitement:focus {
+  top: var(--esp-2);
+}
+
+main {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--esp-4);
+}
+
+/* ---------- 3. En-tête et menu ---------- */
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  border-bottom: var(--bordure);
+  background: var(--creme);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-icone {
+  color: var(--rouge);
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.menu-bouton {
+  display: none; /* affiché seulement si le JavaScript fonctionne */
+  padding: var(--esp-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--taille-l);
+  cursor: pointer;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu a[aria-current="page"] {
+  color: var(--rouge);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Petit écran, avec JavaScript : menu en panneau plein écran */
+@media (max-width: 47.99rem) {
+  .js .menu-bouton {
+    display: block;
+    position: relative;
+    z-index: 20;
+  }
+
+  .js .icone-fermer,
+  .js .menu-bouton[aria-expanded="true"] .icone-ouvrir {
+    display: none;
+  }
+
+  .js .menu-bouton[aria-expanded="true"] .icone-fermer {
+    display: block;
+  }
+
+  .js .menu-bouton[aria-expanded="true"] {
+    color: var(--blanc);
+  }
+
+  .js .menu {
+    display: none;
+  }
+
+  .js .menu.ouvert {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    padding: 5rem var(--esp-5) var(--esp-5);
+    background: var(--vert);
+    color: var(--blanc);
+    overflow-y: auto;
+  }
+
+  .js .menu.ouvert ul {
+    flex-direction: column;
+    gap: var(--esp-3);
+  }
+
+  .js .menu.ouvert a {
+    font-size: var(--taille-xl);
+    font-weight: 800;
+  }
+
+  .js .menu.ouvert a[aria-current="page"] {
+    color: var(--jaune);
+  }
+
+  .js.menu-ouvert .logo {
+    position: relative;
+    z-index: 20;
+    color: var(--blanc);
+  }
+
+  .js.menu-ouvert .logo-icone {
+    color: var(--jaune);
+  }
+}
+
+/* ---------- 4. Boutons (défi Rétro) ---------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4);
+  border: var(--bordure);
+  border-radius: var(--rayon-pilule);
+  background: var(--rouge);
+  color: var(--blanc);
+  font: inherit;
+  font-size: var(--taille-s);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--ombre-petite);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.bouton-clair {
+  background: var(--creme);
+  color: var(--encre);
+}
+
+/* Le bouton s'enfonce : il avance de la taille de son ombre, qui disparaît */
+.bouton:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--encre);
+}
+
+/* Piège d'accessibilité : pas de mouvement si la personne l'a demandé */
+@media (prefers-reduced-motion: reduce) {
+  .bouton {
+    transition: none;
+  }
+
+  .bouton:active {
+    transform: none;
+    box-shadow: var(--ombre-petite);
+    filter: brightness(0.9);
+  }
+}
+
+/* ---------- 5. Éléments communs ---------- */
+.etiquette {
+  display: inline-block;
+  margin-bottom: var(--esp-2);
+  padding: 0.15em 0.75em;
+  border-radius: var(--rayon-pilule);
+  background: var(--jaune);
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chapo {
+  color: var(--gris);
+}
+
+.ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 var(--esp-4);
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.ariane li + li::before {
+  content: "/";
+  margin: 0 var(--esp-2);
+}
+
+/* Cartes d'animaux */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--esp-5);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: var(--esp-3);
+  border: var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.carte img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-bottom: var(--bordure);
+  margin-bottom: var(--esp-3);
+}
+
+.carte > :not(img) {
+  margin-inline: var(--esp-3);
+}
+
+.carte-titre {
+  margin-bottom: var(--esp-2);
+}
+
+/* Toute la carte est cliquable, mais un seul lien est lu */
+.carte-titre a {
+  text-decoration: none;
+}
+
+.carte-titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.carte:has(a):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--encre);
+}
+
+.carte-ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-1);
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+/* ---------- 6. Accueil ---------- */
+.accroche {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--esp-4) var(--esp-6);
+}
+
+.accroche-photo {
+  order: 2; /* dans la maquette, la photo vient après le texte */
+  width: 100%;
+  border: var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.accroche-texte {
+  margin-bottom: var(--esp-5);
+}
+
+/* Les bandes de couleur prennent toute la largeur */
+.liste,
+.temoignage {
+  margin-inline: calc(var(--esp-4) * -1);
+  padding: var(--esp-6) var(--esp-4);
+}
+
+.liste {
+  background: var(--sable);
+  border-block: var(--bordure);
+}
+
+.etapes,
+.appel {
+  padding-block: var(--esp-6);
+}
+
+.etapes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes li {
+  position: relative;
+  padding-left: 2.25rem;
+  margin-bottom: var(--esp-5);
+  counter-increment: etape;
+}
+
+.etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: -0.2em;
+  font-size: var(--taille-xl);
+  font-weight: 800;
+  color: var(--rouge);
+}
+
+.etapes h3 {
+  margin-bottom: var(--esp-1);
+}
+
+.etapes p {
+  font-size: var(--taille-s);
+  color: var(--gris);
+}
+
+.temoignage {
+  background: var(--vert);
+  color: var(--blanc);
+}
+
+.temoignage figure,
+.temoignage blockquote {
+  margin: 0;
+}
+
+.temoignage blockquote p {
+  font-size: var(--taille-l);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.temoignage figcaption {
+  font-size: var(--taille-s);
+  font-weight: 700;
+  color: var(--jaune);
+}
+
+/* ---------- 7. Liste des animaux ---------- */
+.filtres fieldset {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-4);
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--sable);
+}
+
+.filtres legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--esp-2);
+  font-size: var(--taille-s);
+  font-weight: 700;
+}
+
+.filtres label {
+  font-size: var(--taille-s);
+  font-weight: 500;
+}
+
+.filtres .bouton {
+  justify-self: start;
+  margin-top: var(--esp-2);
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  font: inherit;
+  color: inherit;
+}
+
+.compteur {
+  font-size: var(--taille-s);
+  font-weight: 500;
+}
+
+/* ---------- 8. Fiches ---------- */
+.fiche-photo {
+  margin: 0 0 var(--esp-5);
+}
+
+.fiche-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.fiche-photo figcaption {
+  margin-top: var(--esp-2);
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.infos {
+  margin-bottom: var(--esp-6);
+}
+
+.infos h2 {
+  /* Le titre est lu, mais la maquette ne le montre pas */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.infos dl {
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-4);
+  border: var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--sable);
+  box-shadow: var(--ombre);
+}
+
+.infos dt {
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.infos dd {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--taille-s);
+  font-weight: 700;
+}
+
+.fiche ul:not(.galerie) {
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.fiche ul:not(.galerie) li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: var(--esp-3);
+  font-size: var(--taille-s);
+}
+
+/* Coche verte (icône Lucide « check ») */
+.fiche ul:not(.galerie) li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.1em;
+  height: 1.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c3f3a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.fiche section > p {
+  font-size: var(--taille-s);
+}
+
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.galerie img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+
+/* ---------- 9. Le refuge ---------- */
+.video {
+  margin: 0 0 var(--esp-6);
+}
+
+.video video {
+  width: 100%;
+  border-radius: var(--rayon);
+  background: var(--sable);
+}
+
+.video figcaption {
+  margin-top: var(--esp-2);
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.citation {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-4);
+  border-radius: var(--rayon);
+  background: var(--sable);
+}
+
+.citation blockquote {
+  margin: 0;
+  font-weight: 700;
+}
+
+.citation figcaption {
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.equipe {
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.equipe li {
+  margin-bottom: var(--esp-3);
+}
+
+.equipe strong,
+.equipe span {
+  display: block;
+}
+
+.equipe span {
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.partenaires {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.partenaires li {
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  padding: var(--esp-2);
+  border-radius: var(--rayon);
+  background: var(--sable);
+  font-size: var(--taille-xs);
+  text-align: center;
+}
+
+/* ---------- 10. Contact ---------- */
+.formulaire p {
+  margin-bottom: var(--esp-4);
+}
+
+.formulaire label {
+  display: block;
+  margin-bottom: var(--esp-1);
+  font-size: var(--taille-s);
+  font-weight: 700;
+}
+
+.aide {
+  display: block;
+  margin-top: var(--esp-1);
+  font-size: var(--taille-xs);
+  color: var(--gris);
+}
+
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.case input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15em;
+  accent-color: var(--rouge);
+}
+
+.case label {
+  font-weight: 400;
+  font-size: var(--taille-xs);
+}
+
+.formulaire .bouton {
+  margin-bottom: var(--esp-6);
+}
+
+.coordonnees {
+  font-style: normal;
+  margin-bottom: var(--esp-5);
+}
+
+.contact-ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-2);
+  font-size: var(--taille-s);
+}
+
+.contact-ligne .icone {
+  margin-top: 0.25em;
+}
+
+.plan {
+  width: 100%;
+  border-radius: var(--rayon);
+  background: var(--sable);
+  margin-bottom: var(--esp-6);
+}
+
+/* ---------- 11. Pied de page ---------- */
+.pied {
+  padding: var(--esp-6) var(--esp-4);
+  background: var(--vert);
+  color: var(--blanc);
+  font-size: var(--taille-s);
+}
+
+.pied > * {
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+}
+
+.pied-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-4);
+  font-size: var(--taille-l);
+  font-weight: 700;
+}
+
+.pied .logo-icone {
+  color: var(--jaune);
+}
+
+.pied-sous-titre {
+  margin-bottom: var(--esp-2);
+  font-weight: 700;
+}
+
+.pied address {
+  font-style: normal;
+  padding-bottom: var(--esp-5);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.pied address p {
+  margin-bottom: var(--esp-2);
+}
+
+.pied .contact-ligne .icone {
+  color: var(--jaune);
+}
+
+.pied nav ul {
+  margin: var(--esp-5) auto;
+  padding: 0;
+  list-style: none;
+}
+
+.pied nav li {
+  margin-bottom: var(--esp-2);
+}
+
+.pied nav a {
+  text-decoration: none;
+}
+
+.pied nav a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  margin-bottom: 0;
+  font-size: var(--taille-xs);
+  color: var(--jaune);
+}
+
+/* ---------- 12. Grand écran ---------- */
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  main {
+    padding: var(--esp-6);
+  }
+
+  .entete {
+    padding-inline: var(--esp-6);
+  }
+
+  .liste,
+  .temoignage {
+    margin-inline: calc(var(--esp-6) * -1);
+    padding-inline: var(--esp-6);
+  }
+
+  .accroche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--esp-6);
+  }
+
+  .fiche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--esp-6);
+  }
+
+  .fiche-entete,
+  .fiche-photo {
+    grid-column: 1 / -1;
+  }
+
+  .fiche-photo img {
+    aspect-ratio: 16 / 7;
+  }
+
+  .galerie,
+  .partenaires {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .formulaire {
+    max-width: 36rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte:has(a):hover {
+    transform: none;
+  }
+}
