@@ -1,6 +1,9 @@
 /* ==========================================================
    Les Grands Prés — charte « Rétro »
    Couleurs relevées sur la maquette Figma (kit n° 12)
+   Variables (couleurs, polices, tailles, ombres, rayon) alignées sur la charte Figma
+   avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
+   Prompt : « fais le style du site comme sur la maquette Figma »
    ========================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Work+Sans:wght@400;500;700&display=swap");
@@ -233,12 +236,10 @@ main {
     color: var(--blanc);
   }
 
+  /* Menu fermé : hors de l'écran à droite, et caché (visibility) pour le clavier et les lecteurs d'écran.
+     Transition et contrôle du défilement modifiés avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
+     Prompt : « refais le menu par rapport à mon cours : contrôle du défilement, transition » */
   .js .menu {
-    display: none;
-  }
-
-  .js .menu.ouvert {
-    display: block;
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -246,6 +247,21 @@ main {
     background: var(--vert);
     color: var(--blanc);
     overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s ease-in-out, visibility 0.35s;
+  }
+
+  /* Menu ouvert : il glisse dans l'écran */
+  .js .menu.ouvert {
+    transform: none;
+    visibility: visible;
+  }
+
+  /* Contrôle du défilement : la page ne défile plus derrière le menu ouvert */
+  .menu-ouvert,
+  .menu-ouvert body {
+    overflow: hidden;
   }
 
   .js .menu.ouvert ul {
@@ -415,6 +431,74 @@ main {
 }
 
 /* ---------- 6. Accueil ---------- */
+
+/* Carrousel des animaux (src/js/carrousel.js)
+   Base « carousel horizontal » du cours R112 : overflow + flex + scroll-snap.
+   Adapté avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
+   Prompt : « fais le carrousel avec boutons Précédent et Suivant, par rapport à mon cours » */
+.liste .cartes {
+  display: flex;
+  gap: var(--esp-5);
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 0 var(--esp-2) var(--esp-3) 0; /* place pour l'ombre décalée des cartes */
+  scrollbar-width: none;
+}
+
+.liste .cartes > * {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.carrousel-boutons {
+  display: none; /* sans JavaScript, les boutons ne servent à rien : on peut toujours glisser au doigt */
+  justify-content: flex-end;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.js .carrousel-boutons {
+  display: flex;
+}
+
+.carrousel-bouton {
+  display: grid;
+  place-items: center;
+  width: 3rem;  /* 48 px : cible tactile ≥ 44 px */
+  height: 3rem;
+  padding: 0;
+  border: var(--bordure);
+  border-radius: var(--rayon-pilule);
+  background: var(--creme);
+  color: var(--encre);
+  font-size: 1.25rem;
+  box-shadow: var(--ombre-petite);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Le clic vise le bouton, pas l'icône ni le texte caché (pour evt.target.dataset) */
+.carrousel-bouton * {
+  pointer-events: none;
+}
+
+.carrousel-bouton:hover {
+  background: var(--sable);
+}
+
+.carrousel-bouton:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.carrousel-bouton:disabled {
+  border-color: var(--gris);
+  color: var(--gris);
+  box-shadow: none;
+  cursor: default;
+}
 .accroche {
   display: flex;
   flex-direction: column;
@@ -636,7 +720,9 @@ textarea {
   font-size: var(--taille-m);
 }
 
-/* Bloc « Parrainer Hector » : même encadré que les infos pratiques */
+/* Bloc « Parrainer Hector » : même encadré que les infos pratiques
+   Code généré avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
+   Prompt : « ajoute le style du bloc Parrainer Hector, comme l'encadré des infos » */
 .parrainage {
   margin-bottom: var(--esp-6);
   padding: var(--esp-4);
@@ -937,6 +1023,15 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .js .menu,
+  .carrousel-bouton {
+    transition: none;
+  }
+
+  .liste .cartes {
+    scroll-behavior: auto;
+  }
+
   .carte:has(a):hover {
     transform: none;
   }

@@ -43,7 +43,12 @@
     <section class="liste" aria-labelledby="titre-liste">
       <h2 id="titre-liste">Ils cherchent un foyer</h2>
       <p>Des animaux de tous âges et de tous caractères. Les bénévoles les connaissent bien : demandez-leur conseil.</p>
-      <ul class="cartes">
+      <!-- Carrousel (src/js/carrousel.js) — boutons générés avec l'IA, modèle Claude Opus 5.5 -->
+      <div class="carrousel-boutons">
+        <button class="carrousel-bouton" type="button" data-sens="-1" aria-controls="carrousel-animaux"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span class="visually-hidden">Animal précédent</span></button>
+        <button class="carrousel-bouton" type="button" data-sens="1" aria-controls="carrousel-animaux"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="visually-hidden">Animal suivant</span></button>
+      </div>
+      <ul class="cartes" id="carrousel-animaux">
         <li>
           <article class="carte">
             <img src="medias/item-1-gaia.webp" width="1200" height="800" alt="Une chienne au poil blond et au collier rouge, dans l’herbe" loading="lazy">
@@ -128,6 +133,7 @@
     </nav>
     <p class="copyright">© 2027 Les Grands Prés — association loi 1901</p>
   </footer>
-  <script src="js/menu.js"></script>
+  <script src="src/js/menu.js"></script>
+  <script src="src/js/carrousel.js"></script>
 </body>
 </html>
