@@ -26,6 +26,13 @@ Les contrastes des couleurs de la charte ont été calculés : toutes les paires
 
 Les images sont en WebP, plus léger que le JPG. La vidéo de Pexels faisait 22,7 Mo en 4K : elle a été réduite en 720 × 1280, sans son, et ne pèse plus que 1 Mo. Le plan d'accès est en SVG (11 Ko).
 
+## Les demandes du client
+
+- Demande 1 (Lucie Perrin) : parrainage d'Hector — bloc « Parrainer Hector » sur `hector.html` et objet « Parrainage » dans le formulaire de `contact.html`.
+- Demande 2 (Amina Haddad) : photos en grand sur `gaia.html` et `hector.html` (`src/js/lightbox.js`).
+
+Les deux tickets sont fermés par le commit « closes #1, closes #2 ».
+
 ## Le JavaScript
 
 Tout le JavaScript est dans `src/js/`, et chaque fichier indique en commentaire la page où on voit l'interaction :
