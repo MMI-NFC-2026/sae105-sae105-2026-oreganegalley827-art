@@ -921,7 +921,7 @@ textarea {
 .partenaires {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--esp-3);
+  gap: var(--esp-4); /* un peu plus d'écart pour laisser la place aux ombres */
   margin: 0 0 var(--esp-6);
   padding: 0;
   list-style: none;
@@ -932,9 +932,14 @@ textarea {
   place-items: center;
   min-height: 4.5rem;
   padding: var(--esp-2);
+  /* Tuiles Rétro : bordure 2 px + ombre décalée, comme sur la maquette
+     Ajouté avec l'IA — modèle : Claude Opus 5.5 (Anthropic) — prompt : « les partenaires aussi » */
+  border: var(--bordure);
   border-radius: var(--rayon);
   background: var(--sable);
+  box-shadow: var(--ombre);
   font-size: var(--taille-xs);
+  font-weight: 700;
   text-align: center;
 }
 
