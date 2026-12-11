@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les animaux à l’adoption — Les Grands Prés</title>
+  <meta name="description" content="Les chiens, chats et lapins à adopter au refuge des Grands Prés, à Bavans.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">
+      <svg class="icone logo-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Les Grands Prés</span>
+    </a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="icone icone-ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg class="icone icone-fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="animaux.html" aria-current="page">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="index.html">Accueil</a></li>
+        <li><span aria-current="page">Les animaux</span></li>
+      </ol>
+    </nav>
+
+    <h1>Les animaux à l’adoption</h1>
+    <p class="chapo">Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
+
+    <form class="filtres" action="animaux.html" method="get">
+      <fieldset>
+        <legend>Filtrer les animaux</legend>
+        <label for="espece">Espèce</label>
+        <select id="espece" name="espece">
+          <option value="">Toutes</option>
+          <option value="chiens">Chiens</option>
+          <option value="chats">Chats</option>
+          <option value="lapins">Lapins</option>
+        </select>
+        <label for="age">Âge</label>
+        <select id="age" name="age">
+          <option value="">Tous</option>
+          <option value="jeune">Jeune</option>
+          <option value="adulte">Adulte</option>
+          <option value="senior">Senior</option>
+        </select>
+        <button class="bouton" type="submit">Filtrer</button>
+      </fieldset>
+    </form>
+
+    <p class="compteur" role="status">6 animaux à l’adoption</p>
+
+    <ul class="cartes">
+        <li>
+          <article class="carte">
+            <img src="medias/item-1-gaia.webp" width="1200" height="800" alt="Une chienne au poil blond et au collier rouge, dans l’herbe" loading="lazy">
+            <p class="etiquette">Chienne</p>
+            <h3 class="carte-titre"><a href="gaia.html">Gaïa</a></h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Femelle · 4 ans</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis septembre 2026</p>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <img src="medias/item-2-tic.webp" width="800" height="1200" alt="Un chaton tigré et blanc au collier rose, qui tend la patte vers le loquet de sa cage" loading="lazy">
+            <p class="etiquette">Chat</p>
+            <h3 class="carte-titre">Tic</h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Mâle · 8 mois</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis novembre 2026</p>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <img src="medias/item-3-biscotte.webp" width="1200" height="800" alt="Une lapine rousse à l’entrée d’une cabane en bois" loading="lazy">
+            <p class="etiquette">Lapine</p>
+            <h3 class="carte-titre">Biscotte</h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Femelle · 2 ans</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis octobre 2026</p>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <img src="medias/item-4-hector.webp" width="1200" height="800" alt="Un chien noir et feu au museau grisonnant" loading="lazy">
+            <p class="etiquette">Chien</p>
+            <h3 class="carte-titre"><a href="hector.html">Hector</a></h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Mâle · 10 ans</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis mai 2026</p>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <img src="medias/item-5-plume.webp" width="1200" height="783" alt="Une chatte tricolore, noire, blanche et rousse, derrière des barreaux" loading="lazy">
+            <p class="etiquette">Chatte</p>
+            <h3 class="carte-titre">Plume</h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Femelle · 6 ans</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis juillet 2026</p>
+          </article>
+        </li>
+        <li>
+          <article class="carte">
+            <img src="medias/item-6-rocky.webp" width="1200" height="801" alt="Un chien fauve et blanc, langue sortie, tenu en laisse à côté d’une personne" loading="lazy">
+            <p class="etiquette">Chien</p>
+            <h3 class="carte-titre">Rocky</h3>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Mâle · 1 an</p>
+            <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Au refuge depuis décembre 2026</p>
+          </article>
+        </li>
+    </ul>
+  </main>
+
+  <footer class="pied">
+    <p class="pied-logo"><svg class="icone logo-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Les Grands Prés</p>
+    <p class="pied-sous-titre">Refuge animalier</p>
+    <address>
+      <p>2 chemin des Grands Prés, 25550 Bavans</p>
+      <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+      <p class="contact-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="visually-hidden">Courriel :</span> <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
+      <p class="contact-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="visually-hidden">Téléphone :</span> <a href="tel:+33353010022">03&nbsp;53&nbsp;01&nbsp;00&nbsp;22</a></p>
+    </address>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
+  <script src="src/js/menu.js"></script>
+</body>
+</html>
