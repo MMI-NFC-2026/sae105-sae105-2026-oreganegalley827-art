@@ -858,8 +858,14 @@ textarea {
   margin: 0 0 var(--esp-6);
 }
 
+/* Vidéo et plan : même encadré Rétro que les cartes (bordure 2 px + ombre décalée)
+   Ajouté avec l'IA — modèle : Claude Opus 5.5 (Anthropic) — prompt : « fais le style aussi » */
 .video video {
+  display: block;
   width: 100%;
+  border: var(--bordure);
+  box-shadow: var(--ombre);
+  max-height: 80vh; /* la vidéo est verticale : elle ne doit pas dépasser l'écran */
   border-radius: var(--rayon);
   background: var(--sable);
 }
@@ -991,7 +997,11 @@ textarea {
 }
 
 .plan {
+  display: block;
   width: 100%;
+  height: auto;
+  border: var(--bordure);
+  box-shadow: var(--ombre);
   border-radius: var(--rayon);
   background: var(--sable);
   margin-bottom: var(--esp-6);
