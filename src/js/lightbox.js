@@ -1,9 +1,4 @@
-// *** PHOTOS EN GRAND (LIGHTBOX) ***
-// Visible sur les fiches : /gaia.html et /hector.html (toucher la grande photo ou une photo de la galerie)
-// Demande du client (Amina Haddad) : ouvrir chaque photo en grand, avec précédente / suivante / fermer et la légende.
-// Basé sur le modèle « LIGHTBOX » du cours R112 (dialog, showModal, data-full-img, délégation sur body).
-// Complété avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
-// Prompt : « fais la demande du client (photos en grand sur Gaïa et Hector) par rapport à mon cours »
+
 
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = document.querySelector("#lightbox img");

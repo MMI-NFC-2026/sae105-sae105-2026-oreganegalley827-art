@@ -13,6 +13,7 @@
 - **Nom** : Oregane GALLEY
 - **Groupe** : Gr A2
 - **URL du site** :https://lesgrandspres-retro.netlify.app
+                    sae105.galleyoregane.fr 
 - **URL Figma** : https://www.figma.com/design/NSvBk9RastaUmFSctSF3ep
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.

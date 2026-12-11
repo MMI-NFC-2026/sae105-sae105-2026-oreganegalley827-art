@@ -1,8 +1,4 @@
-// *** MENU RÉTRACTABLE ***
-// Visible sur toutes les pages, par exemple la page d'accueil : /index.html (bouton ☰ en haut à droite)
-// Code de départ : le mien (js/menu.js). Modifié avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
-// Prompt : « refais le menu par rapport à mon cours : propriétés ARIA, contrôle du défilement, transition »
-// Sans JavaScript, le menu reste simplement affiché en liste.
+
 document.documentElement.classList.add("js");
 
 const bouton = document.querySelector(".menu-bouton");

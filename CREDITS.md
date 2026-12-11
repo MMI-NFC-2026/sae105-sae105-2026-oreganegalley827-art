@@ -4,7 +4,7 @@ Toutes les photos viennent d'[Unsplash](https://unsplash.com/?utm_source=sae105_
 
 Fournies en JPEG, 1920 px au plus sur le plus grand côté. À toi de les exporter dans la bonne taille et le bon format.
 
-| Fichier | Emplacement | Crédit à reprendre |
+| Fichier | Emplacement | Crédit |
 |---|---|---|
 | `accroche.jpg` | Accroche | Photo de [Madeline Bowen](https://unsplash.com/@madelinebowen?utm_source=sae105_kit&utm_medium=referral) sur [Unsplash](https://unsplash.com/photos/person-holding-brown-and-white-short-coated-dog-O3L9n7_QI70?utm_source=sae105_kit&utm_medium=referral) |
 | `item-1-gaia.jpg` | Item 1 · Gaïa (et fiche 1) | Photo de [Angela Handfest](https://unsplash.com/@angela_on_unsplash?utm_source=sae105_kit&utm_medium=referral) sur [Unsplash](https://unsplash.com/photos/a-brown-dog-standing-on-top-of-a-lush-green-field-QpuLdyBsJMo?utm_source=sae105_kit&utm_medium=referral) |

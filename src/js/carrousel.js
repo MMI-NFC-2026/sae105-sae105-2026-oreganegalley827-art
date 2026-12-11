@@ -1,9 +1,4 @@
-// *** CARROUSEL DES ANIMAUX ***
-// Visible sur la page d'accueil : /index.html (section « Ils cherchent un foyer »)
-// Code généré avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
-// Prompt : « fais le carrousel avec boutons Précédent et Suivant, par rapport à mon cours :
-//           scroll-snap en CSS, délégation d'événements et dataset en JS »
-// Le défilement lui-même est fait en CSS (overflow, scroll-snap, scroll-behavior : voir .liste .cartes).
+.
 
 const carrousel = document.querySelector("#carrousel-animaux");
 const navCarrousel = document.querySelector(".carrousel-boutons");

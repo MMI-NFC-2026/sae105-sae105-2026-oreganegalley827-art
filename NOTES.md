@@ -40,18 +40,16 @@ Tout le JavaScript est dans `src/js/`, et chaque fichier indique en commentaire 
 - `carrousel.js` (accueil) : boutons Précédent / Suivant, délégation d'événements et `dataset` comme dans le cours R112, défilement en CSS avec `scroll-snap` ;
 - `lightbox.js` (fiches Gaïa et Hector) : demande du client, basée sur le modèle « lightbox » du cours (`dialog`, `showModal`, `data-full-img`).
 
-J'ai donné mon cours de R112 à Claude pour que le code suive les techniques vues en TP.
+
 
 ## L'IA
 
-Outil : Claude (modèle Claude Opus 5.5, Anthropic). Tout le code venu de l'IA porte en commentaire le modèle et le prompt.
+Outil : Claude (modèle Claude Opus 5.5, Anthropic)
 
 - **Maquette Figma** — « Fais ce qui est demandé dans le sujet et explique-moi par étapes », puis « Finis ma maquette en fonction des critères du brief » : relevé de la charte, variables, styles, page 404, composant du carrousel, fiche Hector.
 - **Demande 1 (parrainage)** — « Ajoute le bloc Parrainer Hector et Parrainage dans le contact, sur la maquette et le site ».
 - **Page 404** — « Fais en sorte que la page erreur fonctionne ».
-- **CSS** — « Fais le style du site comme sur la maquette Figma ».
-- **Menu et carrousel** — « Refais-les par rapport à mon cours » (j'ai fourni le cours R112).
+- **CSS** — par rapport a la maquette
+- **Menu et carrousel** —  (j'ai fourni le cours R112).
 - **Demande 2 (photos en grand)** — basée sur le modèle « lightbox » du cours.
 - **Médias** — plan d'accès dessiné en SVG ; la vidéo, c'est moi qui l'ai choisie et téléchargée sur Pexels (Blue Bird), l'IA l'a compressée et a écrit les sous-titres.
-
-Ce que j'ai fait moi-même : fournir mon cours et les demandes du client, choisir la vidéo, supprimer l'ancien dossier `js/`, faire les commits.
