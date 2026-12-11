@@ -46,7 +46,7 @@
       </header>
 
       <figure class="fiche-photo">
-        <img src="medias/item-1-gaia.webp" width="1200" height="800" alt="Gaïa, une chienne au poil blond et au collier rouge, dans l’herbe">
+        <button class="agrandir" type="button" data-full-img="medias/item-1-gaia.webp"><span class="visually-hidden">Agrandir la photo : </span><img src="medias/item-1-gaia.webp" width="1200" height="800" alt="Gaïa, une chienne au poil blond et au collier rouge, dans l’herbe"></button>
         <figcaption>Gaïa adore les longues balades dans le pré du refuge.</figcaption>
       </figure>
 
@@ -85,8 +85,8 @@
       <section aria-labelledby="titre-images">
         <h2 id="titre-images">En images</h2>
         <ul class="galerie">
-        <li><img src="medias/fiche-1-galerie-1.webp" width="1200" height="778" alt="Deux chiens, l’un noir et blanc, l’autre noir, les pattes posées sur une grille en fer" loading="lazy"></li>
-        <li><img src="medias/fiche-1-galerie-2.webp" width="1200" height="905" alt="Un chiot aux oreilles tombantes, assis à l’entrée d’une niche" loading="lazy"></li>
+        <li><button class="agrandir" type="button" data-full-img="medias/fiche-1-galerie-1.webp"><span class="visually-hidden">Agrandir la photo : </span><img src="medias/fiche-1-galerie-1.webp" width="1200" height="778" alt="Deux chiens, l’un noir et blanc, l’autre noir, les pattes posées sur une grille en fer" loading="lazy"></button></li>
+        <li><button class="agrandir" type="button" data-full-img="medias/fiche-1-galerie-2.webp"><span class="visually-hidden">Agrandir la photo : </span><img src="medias/fiche-1-galerie-2.webp" width="1200" height="905" alt="Un chiot aux oreilles tombantes, assis à l’entrée d’une niche" loading="lazy"></button></li>
         </ul>
       </section>
     </article>
@@ -126,6 +126,19 @@
     </nav>
     <p class="copyright">© 2027 Les Grands Prés — association loi 1901</p>
   </footer>
+  <!-- Photos en grand (src/js/lightbox.js) — demande du client, générée avec l'IA (Claude Opus 5.5) -->
+  <dialog id="lightbox" class="lightbox" aria-label="Photo agrandie">
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <div class="lightbox-boutons">
+      <button class="carrousel-bouton" type="button" data-action="-1"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span class="visually-hidden">Photo précédente</span></button>
+      <button class="carrousel-bouton" type="button" data-action="fermer"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="visually-hidden">Fermer et revenir à la fiche</span></button>
+      <button class="carrousel-bouton" type="button" data-action="1"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="visually-hidden">Photo suivante</span></button>
+    </div>
+  </dialog>
   <script src="src/js/menu.js"></script>
+  <script src="src/js/lightbox.js"></script>
 </body>
 </html>

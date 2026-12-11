@@ -757,6 +757,102 @@ textarea {
   border-radius: var(--rayon);
 }
 
+/* Photos en grand (src/js/lightbox.js) — demande du client
+   Basé sur la partie CSS « Lightbox » du cours R112 (dialog, [open], ::backdrop, @keyframes).
+   Complété avec l'IA — modèle : Claude Opus 5.5 (Anthropic)
+   Prompt : « fais la demande du client (photos en grand sur Gaïa et Hector) par rapport à mon cours » */
+.agrandir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* Le clic vise le bouton, pas l'image (pour evt.target.matches dans le JS) */
+.agrandir * {
+  pointer-events: none;
+}
+
+.galerie .agrandir {
+  border-radius: var(--rayon);
+}
+
+.lightbox {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  padding: var(--esp-4);
+  border: 0;
+  background: transparent;
+  color: var(--blanc);
+}
+
+.lightbox[open] {
+  animation: zoom-entree 300ms ease-out;
+}
+
+.lightbox::backdrop {
+  background: rgb(28 26 23 / 0.96); /* couleur encre de la charte, presque opaque pour la lisibilité de la légende */
+  animation: fondu 300ms;
+}
+
+@keyframes zoom-entree {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+.lightbox figure {
+  margin: 0 0 var(--esp-4);
+}
+
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border: var(--bordure);
+  border-color: var(--blanc);
+  border-radius: var(--rayon);
+}
+
+.lightbox figcaption {
+  margin-top: var(--esp-3);
+  font-size: var(--taille-s);
+  text-align: center;
+}
+
+.lightbox-boutons {
+  display: flex;
+  justify-content: center;
+  gap: var(--esp-5);
+}
+
+.lightbox-boutons .carrousel-bouton {
+  box-shadow: 4px 4px 0 var(--jaune); /* l'ombre encre serait invisible sur le fond sombre */
+}
+
+.lightbox-boutons .carrousel-bouton:active {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open],
+  .lightbox::backdrop {
+    animation: none;
+  }
+}
+
 /* ---------- 9. Le refuge ---------- */
 .video {
   margin: 0 0 var(--esp-6);
